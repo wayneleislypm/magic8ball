@@ -2,39 +2,48 @@ import 'package:flutter/material.dart';
 import 'dart:math';
 
 void main() {
-  return runApp(
-    MaterialApp(
-      home: Scaffold(
-        backgroundColor: Colors.blue,
-        appBar: AppBar(
-          backgroundColor: Colors.blue.shade900,
-          title: Center(
-            child: Text(
-              'Ask Me Anything',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ),
-        body: Magic8BallPage(),
-      ),
-    ),
+  runApp(
+    BallPage(),
   );
 }
 
-class Magic8BallPage extends StatefulWidget {
-  const Magic8BallPage({super.key});
+class BallPage extends StatelessWidget {
+  const BallPage({super.key});
 
   @override
-  State<Magic8BallPage> createState() => _Magic8BallPageState();
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        backgroundColor: Colors.blue,
+        appBar: AppBar(
+          centerTitle: true,
+          backgroundColor: Colors.blue.shade900,
+          title: const Text(
+            'Ask Me Anything',
+            style:  TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        body:const Ball(),
+      ),
+    );
+  }
 }
 
-class _Magic8BallPageState extends State<Magic8BallPage> {
+class Ball extends StatefulWidget {
+  const Ball({super.key});
+
+  @override
+  State<Ball> createState() => _BallState();
+}
+
+class _BallState extends State<Ball> {
   int ballNumber = 1;
 
-  changeBallFace() {
+ void changeBallFace() {
     setState(() {
       ballNumber = Random().nextInt(5) + 1;
     });
@@ -43,13 +52,11 @@ class _Magic8BallPageState extends State<Magic8BallPage> {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Expanded(
-        child: TextButton(
-          onPressed: () {
-            changeBallFace();
-          },
-          child: Image.asset('images/ball$ballNumber.png'),
-        ),
+      child: TextButton(
+        onPressed: () {
+          changeBallFace();
+        },
+        child: Image.asset('images/ball$ballNumber.png'),
       ),
     );
   }
